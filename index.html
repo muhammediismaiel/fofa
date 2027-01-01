@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#3b0712">
+    <meta name="description" content="A little New Year keepsake, made just for you.">
+    <title>Happy New Year · my fav person</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Cormorant+Garamond:wght@500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <script src="config.js" defer></script>
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <canvas id="snow" aria-hidden="true"></canvas>
+
+    <main class="app-shell">
+      <div class="top-note" aria-hidden="true">
+        <span class="top-note__line"></span>
+        <span class="top-note__text">a little time capsule</span>
+        <span class="top-note__line"></span>
+      </div>
+
+      <section class="lock-screen paper-card" id="lock-screen" aria-labelledby="lock-title">
+        <div class="card-ornament" aria-hidden="true">✦</div>
+        <p class="eyebrow">a note for you</p>
+        <h1 id="lock-title" class="lock-title english">happy new year</h1>
+        <p class="lock-subtitle">في حاجة صغيرة مستنياكي جوه…</p>
+
+        <div class="lock-envelope" aria-hidden="true">
+          <div class="lock-envelope__body"></div>
+          <div class="lock-envelope__flap"></div>
+          <span class="wax-seal wax-seal--small">♡</span>
+        </div>
+
+        <form id="passcode-form" class="passcode-form" novalidate>
+          <label for="passcode">اكتبي الكود السري</label>
+          <div class="passcode-row">
+            <input id="passcode" name="passcode" type="password" inputmode="numeric" autocomplete="off" maxlength="16" aria-describedby="passcode-error" required>
+            <button class="seal-button" type="submit">افتحي</button>
+          </div>
+          <p id="passcode-error" class="form-error" aria-live="polite"></p>
+        </form>
+        <p class="lock-footnote">only you know the way in <span aria-hidden="true">♡</span></p>
+      </section>
+
+      <section class="envelope-stage paper-card" id="envelope-stage" aria-labelledby="envelope-title" hidden>
+        <p class="eyebrow">sealed with love</p>
+        <h2 id="envelope-title" class="envelope-title english">for my favorite person</h2>
+        <p class="envelope-hint">اضغطي على الختم عشان تفتحي جوابك</p>
+        <div class="envelope" id="envelope">
+          <div class="envelope__back"></div>
+          <div class="letter-peek" aria-hidden="true"><span>my fav person</span><i>♡</i></div>
+          <div class="envelope__front"></div>
+          <div class="envelope__flap"></div>
+          <button class="wax-seal envelope-seal" id="open-seal" type="button" aria-label="افتحي الظرف">
+            <span aria-hidden="true">♡</span>
+          </button>
+        </div>
+        <p class="envelope-signature english">with all my heart</p>
+      </section>
+
+      <div id="keepsake-content" class="keepsake-content" hidden>
+        <section class="letter-section paper-card scallop-top" id="letter" aria-labelledby="letter-title">
+          <div class="letter-corner letter-corner--tl" aria-hidden="true">❧</div>
+          <div class="letter-corner letter-corner--tr" aria-hidden="true">❧</div>
+          <p class="eyebrow">a letter from me to you</p>
+          <h2 id="letter-title" class="letter-title english">my fav person</h2>
+          <div class="divider-flourish" aria-hidden="true"><span>✧</span> ❦ <span>✧</span></div>
+          <p class="letter-copy" id="letter-copy"></p>
+          <p class="letter-signoff english">always yours, <span>♡</span></p>
+          <button class="text-link" type="button" data-scroll-to="memories">كمّلي الحكاية <span aria-hidden="true">↓</span></button>
+        </section>
+
+        <section class="memories-section paper-card" id="memories" aria-labelledby="memories-title">
+          <p class="eyebrow">little pieces of us</p>
+          <h2 id="memories-title" class="section-title">ذكرياتنا سوا</h2>
+          <div class="title-sparkle" aria-hidden="true">✧</div>
+
+          <div class="deck-wrap">
+            <div class="photo-stack" id="photo-stack" aria-label="ألبوم صور الذكريات"></div>
+          </div>
+          <div class="deck-controls">
+            <button class="round-control" type="button" id="photo-prev" aria-label="الصورة السابقة">‹</button>
+            <div class="photo-count" aria-live="polite"><span class="mini-seal" aria-hidden="true">♡</span><span id="photo-counter" dir="ltr">1 / 1</span></div>
+            <button class="round-control" type="button" id="photo-next" aria-label="الصورة التالية">›</button>
+          </div>
+          <p class="swipe-hint">اسحبي الصورة أو دوسي عليها عشان تشوفي اللي بعدها</p>
+        </section>
+
+        <section class="counter-section paper-card" id="counter" aria-labelledby="counter-title">
+          <p class="eyebrow">and still counting</p>
+          <h2 id="counter-title" class="section-title">بقالنا سوا</h2>
+          <p class="counter-intro">وكل يوم معاكي حكاية جديدة</p>
+          <div class="counter-grid" id="counter-grid" aria-live="off">
+            <div class="counter-cell"><span class="counter-value" id="days">0</span><span class="counter-label">DAYS</span></div>
+            <div class="counter-cell"><span class="counter-value" id="hours">00</span><span class="counter-label">HOURS</span></div>
+            <div class="counter-cell"><span class="counter-value" id="mins">00</span><span class="counter-label">MINS</span></div>
+            <div class="counter-cell"><span class="counter-value" id="secs">00</span><span class="counter-label">SECS</span></div>
+          </div>
+          <p class="counter-foot">and every second is my favorite <span aria-hidden="true">♡</span></p>
+        </section>
+
+        <section class="timeline-section paper-card" id="milestones" aria-labelledby="milestones-title">
+          <p class="eyebrow">the dates we keep</p>
+          <h2 id="milestones-title" class="section-title">تواريخ مش هننساها</h2>
+          <ol class="timeline" id="timeline"></ol>
+        </section>
+
+        <section class="outro-section paper-card scallop-bottom" id="outro" aria-labelledby="outro-title">
+          <div class="outro-stars" aria-hidden="true">✧ &nbsp; ✦ &nbsp; ✧</div>
+          <p class="eyebrow">to all the pages ahead</p>
+          <h2 id="outro-title" class="outro-title english">happy new year</h2>
+          <p class="outro-copy">كل سنة وإنتي أجمل حاجة في أيامي.<br>سنة جديدة مليانة ضحكتك وقربك.</p>
+          <button class="seal-button replay-button" id="replay" type="button">اقريها من الأول <span aria-hidden="true">↻</span></button>
+          <p class="outro-signature english">with love, always</p>
+        </section>
+      </div>
+
+      <footer class="page-footer"><span>made with a little extra love</span><span aria-hidden="true">✦</span></footer>
+    </main>
+
+    <button class="audio-toggle" id="audio-toggle" type="button" aria-label="تشغيل الموسيقى" aria-pressed="false" title="تشغيل الموسيقى" hidden>
+      <span class="audio-icon" aria-hidden="true">♫</span>
+      <span class="audio-toggle__label">sound</span>
+    </button>
+    <audio id="background-audio" loop preload="none"></audio>
+  </body>
+</html>
